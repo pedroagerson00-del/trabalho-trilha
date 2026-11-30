@@ -282,6 +282,14 @@ footer{background:var(--card);border-top:4px solid var(--or);margin-top:30px;pad
 <div class="ov" id="coOv" onclick="if(event.target===this)closeCo()"><div class="modal" id="coBox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
+/* Referências explícitas aos elementos da página: evita falhas ao depender de IDs globais do navegador. */
+const $ = id => document.getElementById(id);
+const price=$('price'), old=$('old'), off=$('off'), desc=$('desc');
+const opts=$('opts'), mini=$('mini'), jNm=$('jNm'), jarUse=$('jarUse');
+const q1=$('q1'), badge=$('badge'), items=$('items'), sum=$('sum');
+const cartOv=$('cartOv'), coOv=$('coOv'), coBox=$('coBox');
+const ch=$('ch'), revs=$('revs'), sim=$('sim');
+const h=$('h'), m=$('m'), s=$('s');
 const VARS=[
 {id:'ney',nome:'Ar do Neymar (Edição Cai-Cai)',emoji:'🤸',preco:89.90,antigo:299.90,desc:'Coletado logo após uma queda dramática de 7 voltas no gramado. Notas de grama, gritos de "foi falta!" e leve aroma de gel de cabelo. Pode causar vontade de rolar no chão.'},
 {id:'tay',nome:'Ar da Taylor Swift (Turnê Mundial)',emoji:'🎤',preco:149.90,antigo:499.90,desc:'Engarrafado entre a música 12 e a 13 do setlist de 3 horas. Fragrância de glitter, pulseirinha da amizade e 10 corações partidos. Ex-namorados não inclusos (mas citados).'},
@@ -328,7 +336,7 @@ function gerar(){
  let x=0,b='';while(x<380){const w=1+Math.floor(Math.random()*4);if(Math.random()>.45)b+=\`<rect x="\${x}" y="0" width="\${w}" height="56" fill="#000"/>\`;x+=w+1}
  coBox.innerHTML=\`<h3>Boleto Imaginário <button class="x" onclick="closeCo()" aria-label="Fechar">×</button></h3><p style="margin-top:0">Pedido realizado, \${esc(nm)}! 🎉 Seu ar já está sendo soprado para dentro do pote.</p><div class="bol"><div class="hb"><span>🛍 SHOPOBRE</span><span>000-0 | BANCO DO NADA</span></div><dl><dt>Beneficiário</dt><dd>Shopobre Ar Ltda</dd><dt>Pagador</dt><dd>\${esc(nm)}</dd><dt>Vencimento</dt><dd>\${v}</dd><dt>Valor</dt><dd>\${brl(t.total)}</dd><dt>Multa por atraso</dt><dd>Um abraço (obrigatório)</dd></dl><div class="bars"><svg viewBox="0 0 380 56" preserveAspectRatio="none" aria-label="Código de barras fictício">\${b}</svg></div><div class="code" id="cd">\${code}</div></div><div class="btns" style="margin-top:14px"><button class="btn o" style="min-width:0" onclick="copiar()">📋 Copiar código</button><button class="btn p" style="min-width:0" onclick="fim()">Concluir</button></div><p style="font-size:12px;color:var(--mut)">Pague na lotérica imaginária mais próxima. Válido apenas em universos paralelos.</p>\`;
 }
-function copiar(){const tx=cd.textContent,ok=()=>toast('Código copiado!');const fb=()=>{const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(ok,fb):fb()}
+function copiar(){const tx=$('cd').textContent,ok=()=>toast('Código copiado!');const fb=()=>{const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(ok,fb):fb()}
 function fim(){cart=[];upd();closeCo();toast('Obrigado por respirar com a gente! 🌬')}
 const DESP=['Incrível','Excelente','Razoável','Duvidoso','Inexistente'],COND=['Ar puro','Ar fresco','Ar morno','Ar usado','Pote vazio'];
 function setF(v){flt=isNaN(v)?v:+v;renderRevs()}
@@ -341,7 +349,7 @@ function renderRevs(){
   return \`<div class="rev"><div class="a" style="background:hsl(\${i*53+10},55%,50%);color:#fff;font-weight:600">\${u[0].toUpperCase()}</div><div style="flex:1;min-width:0"><div>\${u[0]}*****\${u.slice(-1)}</div><div class="stars">\${'★'.repeat(r[1])}<span style="color:var(--bd)">\${'★'.repeat(5-r[1])}</span></div><div class="vr">\${d} | Variação: \${VARS.find(v=>v.id===r[2]).nome}</div><div class="dp"><span>Desempenho:</span> \${DESP[k]}</div><div class="dp"><span>Como é o ar:</span> \${COND[k]}</div><p style="margin-top:8px">\${r[3]}</p>\${i%2?\`<div class="md">\${jar(COR[r[2]])}</div><div class="md">\${jar(COR[r[2]])}</div>\`:''}\${i%3==0?'<div class="rp"><b>Resposta da Loja:</b> Obrigado por respirar com a gente! Volte sempre.</div>':''}<button class="lk" onclick="this.classList.toggle('on')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6a2 2 0 0 1 2 2l-1.5 6a2 2 0 0 1-2 1.5H7"/></svg>\${r[4]}</button></div></div>\`}).join('')||'<div class="empty">Nenhuma avaliação com esse filtro.</div>';
 }
 sim.innerHTML=SIM.map((p,i)=>\`<div class="pc" onclick="toast('Esse produto está esgotado (era só ar)')"><div class="im">\${jar(['#1fa34a','#a855f7','#2563eb','#dc2626','#f59e0b','#0ea5e9'][i])}<span class="dc">-\${[62,35,48,15,27,52][i]}%</span></div><div class="bd"><div class="nm">\${p[1]}</div><div class="tg"><i>Frete Grátis</i><i>Favorito</i></div><div class="pr"><span style="color:var(--or);font-size:16px">\${brl(p[2])}</span><span class="sd">\${p[3]} vendidos</span></div><div class="loc">\${['São Paulo','Rio de Janeiro','Cascavel','Curitiba','Lua','Belo Horizonte'][i]}</div></div></div>\`).join('');
-let toastT;function toast(m){toastEl=document.getElementById('toast');toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+let toastT;function toast(m){const toastEl=$('toast');toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 let secs=14*60+59;setInterval(()=>{secs=secs<=0?899:secs-1;h.textContent='00';m.textContent=String(Math.floor(secs/60)).padStart(2,'0');s.textContent=String(secs%60).padStart(2,'0')},1000);
 renderProd();renderRevs();upd();
 </script>
