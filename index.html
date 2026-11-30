@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopobre – Ar Engarrafado de Famosos</title>
+<style>
+:root{--or:#ee4d2d;--bg:#f5f5f5;--card:#fff;--tx:#222;--mut:#757575;--bd:#e8e8e8;--soft:#fafafa;--star:#ffce3d;--ortint:#fff5f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181818;--card:#252525;--tx:#eee;--mut:#a5a5a5;--bd:#3a3a3a;--soft:#2c2c2c;--ortint:#3a2520}}
+:root[data-theme="dark"]{--bg:#181818;--card:#252525;--tx:#eee;--mut:#a5a5a5;--bd:#3a3a3a;--soft:#2c2c2c;--ortint:#3a2520}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.w{max-width:1200px;margin:auto;padding:0 12px}
+header{background:linear-gradient(-180deg,#f53d2d,#f63);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.nav{display:flex;justify-content:space-between;font-size:13px;padding-top:6px;gap:10px;flex-wrap:wrap}
+.nav span{margin-right:14px;opacity:.95}
+.nav span:last-child{margin:0}
+.hd{display:flex;align-items:center;gap:20px;padding:14px 0 6px}
+.logo{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+.logo i{background:#fff;color:var(--or);width:34px;height:34px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.sbox{flex:1;min-width:0}
+.search{display:flex;background:#fff;border-radius:3px;padding:3px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.search input{flex:1;border:0;outline:0;padding:9px 10px;min-width:0;color:#222;background:#fff;font-size:14px}
+.search button{background:var(--or);border:0;color:#fff;width:60px;border-radius:2px;font-size:16px}
+.sug{font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+.cartbtn{background:none;border:0;color:#fff;font-size:28px;position:relative;padding:0 8px}
+.badge{position:absolute;top:-6px;right:-2px;background:#fff;color:var(--or);font-size:11px;font-weight:700;border-radius:10px;padding:1px 6px;border:1px solid var(--or)}
+.bc{padding:14px 0;font-size:13px;color:var(--mut)}
+.bc b{color:var(--tx);font-weight:400}
+.card{background:var(--card);border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08);padding:16px;margin-bottom:14px}
+.prod{display:grid;grid-template-columns:minmax(0,450px) 1fr;gap:28px}
+@media(max-width:800px){.prod{grid-template-columns:1fr}.logo{font-size:20px}.hd{gap:10px}.nav{display:none}.search button{width:44px}}
+.main{aspect-ratio:1;background:linear-gradient(135deg,#fff4ef,#ffd8c9);display:flex;align-items:center;justify-content:center;position:relative;border-radius:2px}
+.main svg{width:78%}
+.mini{display:flex;gap:6px;margin-top:8px}
+.mini button{flex:1;aspect-ratio:1;border:2px solid transparent;background:var(--soft);font-size:26px;padding:0;border-radius:2px;max-width:84px}
+.mini button.on,.mini button:hover{border-color:var(--or)}
+.share{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:14px;font-size:14px;flex-wrap:wrap}
+.share b{color:var(--or);font-weight:400}
+h1{font-size:20px;font-weight:500;margin:0 0 8px;line-height:1.35}
+.fav{background:var(--or);color:#fff;font-size:11px;padding:2px 5px;border-radius:2px;vertical-align:2px;margin-right:6px;font-weight:600}
+.meta{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:12px}
+.meta div{padding:0 14px;border-left:1px solid var(--bd);display:flex;gap:5px;align-items:baseline}
+.meta div:first-child{padding-left:0;border:0}
+.meta u{color:var(--or);font-size:16px;text-decoration:underline}
+.meta u.n{color:var(--tx)}
+.stars{color:var(--or);letter-spacing:1px}
+.flash{background:linear-gradient(90deg,#d0011b,#ee4d2d,#ff7337);color:#fff;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-style:italic;gap:8px;flex-wrap:wrap}
+.flash .tm{font-style:normal;font-size:12px;font-weight:500;display:flex;gap:6px;align-items:center}
+.tm b{background:#222;padding:2px 6px;border-radius:2px;font-size:13px}
+.pb{background:var(--soft);padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.old{text-decoration:line-through;color:var(--mut);font-size:16px}
+.price{color:var(--or);font-size:30px;font-weight:500}
+.off{background:var(--or);color:#fff;font-weight:700;font-size:12px;padding:1px 4px;border-radius:2px;text-transform:uppercase}
+.row{display:flex;gap:18px;margin-top:20px;align-items:flex-start}
+.lbl{width:110px;color:var(--mut);flex-shrink:0;padding-top:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.opt{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:2px;text-align:left;position:relative;min-height:36px}
+.opt:hover{border-color:var(--or);color:var(--or)}
+.opt.sel{border-color:var(--or);color:var(--or);background:var(--ortint)}
+.opt.sel::after{content:"✓";position:absolute;right:0;bottom:0;background:var(--or);color:#fff;font-size:9px;width:16px;height:14px;text-align:center;line-height:14px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.vc{display:inline-block;background:var(--ortint);color:var(--or);border:1px solid var(--or);font-size:12px;padding:1px 8px;margin-right:6px;position:relative}
+.qty{display:flex;align-items:center}
+.qty button{width:32px;height:32px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;padding:0}
+.qty span{min-width:50px;height:32px;border:1px solid var(--bd);border-left:0;border-right:0;display:flex;align-items:center;justify-content:center}
+.btns{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{height:48px;padding:0 20px;border-radius:2px;border:1px solid var(--or);font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.o{background:var(--ortint);color:var(--or);min-width:210px}
+.btn.p{background:var(--or);color:#fff;min-width:180px}
+.btn:hover{filter:brightness(.96)}
+.guar{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px}
+.shop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.av{width:72px;height:72px;border-radius:50%;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid var(--ortint)}
+.shop .bt{border:1px solid var(--or);background:var(--ortint);color:var(--or);padding:6px 14px;border-radius:2px;margin-right:6px;font-size:13px}
+.st{display:grid;grid-template-columns:repeat(3,auto);gap:8px 40px;font-size:13px;color:var(--mut);margin-left:auto}
+.st b{color:var(--or);font-weight:400}
+@media(max-width:800px){.st{margin:0;grid-template-columns:repeat(2,auto)}}
+h2{font-size:17px;font-weight:500;margin:0 0 14px;background:var(--soft);padding:12px 14px;text-transform:uppercase}
+.sp{display:grid;grid-template-columns:110px 1fr;gap:12px 10px;font-size:14px;line-height:1.55;padding:0 6px}
+.sp dt{color:var(--mut)}.sp dd{margin:0}
+.rs{display:flex;gap:30px;align-items:center;background:var(--ortint);border:1px solid var(--bd);padding:26px;flex-wrap:wrap}
+.rs .big{color:var(--or);text-align:center}
+.rs .big b{font-size:30px;font-weight:500}
+.rs .big span{font-size:18px}
+.ch{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:7px 14px;min-width:90px;border-radius:2px}
+.chip.on{border-color:var(--or);color:var(--or)}
+.rev{display:flex;gap:12px;padding:16px 8px;border-bottom:1px solid var(--bd)}
+.rev .a{width:40px;height:40px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.rev .stars{font-size:12px}
+.rev .vr{color:var(--mut);font-size:12px;margin:3px 0 8px}
+.rev p{margin:0 0 8px;line-height:1.5}
+.lk{background:none;border:0;color:var(--mut);padding:0;font-size:13px}
+.lk.on{color:var(--or)}
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:2px;overflow:hidden;cursor:pointer;transition:transform .1s}
+.pc:hover{transform:translateY(-2px);border-color:var(--or)}
+.pc .im{aspect-ratio:1;background:var(--ortint);display:flex;align-items:center;justify-content:center;font-size:52px}
+.pc .bd{padding:8px;font-size:12px}
+.pc .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:34px}
+.pc .pr{color:var(--or);font-size:16px;margin-top:6px}
+.pc .sd{color:var(--mut);float:right;font-size:11px;margin-top:-16px}
+footer{background:var(--card);border-top:4px solid var(--or);margin-top:30px;padding:30px 0 16px;color:var(--mut)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;font-size:12px}
+.fg h4{margin:0 0 10px;color:var(--tx);font-size:12px;text-transform:uppercase}
+.fg div div{margin-bottom:8px}
+.fc{text-align:center;font-size:12px;margin-top:24px}
+.tiny{font-size:9px;opacity:.7;margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50;align-items:center;justify-content:center;padding:12px}
+.ov.on{display:flex}
+.ov.dw{justify-content:flex-end;padding:0;align-items:stretch}
+.dr{background:var(--card);width:min(430px,100%);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dr h3{margin:0;padding:16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;font-weight:500;font-size:17px}
+.x{background:none;border:0;font-size:26px;color:var(--tx);line-height:1}
+.items{flex:1;overflow:auto;padding:4px 16px}
+.it{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.it .th{width:60px;height:60px;background:var(--ortint);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.it .in{flex:1;min-width:0}
+.it .qty button,.it .qty span{height:24px;width:24px;font-size:13px}
+.it .qty span{min-width:34px}
+.rm{background:none;border:0;color:var(--or);font-size:12px;padding:0;margin-top:4px}
+.sum{padding:16px;border-top:1px solid var(--bd)}
+.sum div{display:flex;justify-content:space-between;margin-bottom:6px}
+.sum .t{font-size:18px;color:var(--or);font-weight:500}
+.sum .btn{width:100%;margin-top:8px}
+.empty{text-align:center;color:var(--mut);padding:50px 0}
+.modal{background:var(--card);border-radius:4px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px}
+.modal h3{margin:0 0 14px;display:flex;justify-content:space-between;font-weight:500}
+.f{display:grid;gap:10px}
+.f input{padding:10px;border:1px solid var(--bd);border-radius:2px;background:var(--card);color:var(--tx);width:100%;font:inherit}
+.bol{border:2px dashed var(--tx);padding:14px;border-radius:3px;font-size:13px}
+.bol .hb{display:flex;justify-content:space-between;border-bottom:2px solid var(--tx);padding-bottom:8px;margin-bottom:10px;font-weight:800}
+.bol dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.bol dt{color:var(--mut)}.bol dd{margin:0;text-align:right;font-weight:600}
+.bars{background:#fff;padding:10px 6px 4px;margin-top:12px}
+.bars svg{width:100%;height:56px;display:block}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;margin-top:10px;background:var(--soft);padding:8px}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:12px 22px;border-radius:4px;z-index:99;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1}
+.main{background:radial-gradient(ellipse at 50% 30%,#fff 0,#f1f1f1 55%,#d6d6d6 100%)}
+.main svg{width:100%;display:block}
+.mini button{background:#fff;padding:2px}
+.mini svg,.th svg,.pc .im svg{width:100%;height:100%;display:block}
+.pc .im{background:radial-gradient(ellipse at 50% 30%,#fff,#e6e6e6)}
+.it .th{background:#f1f1f1;padding:2px}
+.nav span{display:inline-flex;align-items:center}
+.nav svg,.cartbtn svg,.search svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav svg{width:15px;height:15px;margin-right:4px}
+.search svg{width:18px;height:18px}
+.cartbtn{display:flex}
+.soc{display:inline-flex;gap:6px}.soc i{width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/24px Arial,sans-serif;text-align:center}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hd{padding:16px 0 10px}.logo{font-size:30px}
+.av svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.sp a{color:#2673dd}
+.dsc{padding:0 8px;line-height:1.7;font-size:14px}.dsc p{margin:0 0 12px}.dsc ul{margin:0 0 12px;padding-left:20px}.dsc h4{margin:16px 0 6px;font-size:14px}
+.av{position:relative}.av .fb{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;border:1px solid #fff;font-size:10px;padding:0 6px;border-radius:2px;white-space:nowrap;line-height:15px}
+.shop .l{display:flex;gap:16px;align-items:center;padding-right:30px;border-right:1px solid var(--bd)}
+@media(max-width:800px){.shop .l{border:0;padding:0}}
+.sn{font-size:16px;margin-bottom:3px}.so{color:var(--mut);font-size:12px;margin-bottom:10px}
+.bt{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:2px;font-size:13px;margin-right:8px;text-transform:uppercase}
+.bt.p{border-color:var(--or);background:var(--ortint);color:var(--or)}
+.dp{font-size:13px;margin-bottom:2px}.dp span{color:var(--mut)}
+.md{width:72px;height:72px;border:1px solid var(--bd);margin:8px 8px 8px 0;display:inline-block;vertical-align:top;background:#f1f1f1}.md svg{width:100%;height:100%;display:block}
+.rp{background:var(--soft);padding:10px 12px;margin:8px 0;font-size:13px;color:var(--mut);border-left:3px solid var(--or)}
+.lk{display:inline-flex;gap:6px;align-items:center}
+.pg{display:flex;gap:8px;justify-content:center;padding:20px 0 4px}.pg button{border:0;background:none;color:var(--tx);min-width:32px;height:30px}.pg .on{background:var(--or);color:#fff;border-radius:2px}
+.sh{margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center}.sh b{font-weight:500;color:var(--mut);text-transform:uppercase;font-size:16px}.sh a{color:var(--or);font-size:14px;cursor:pointer}
+.pc .im{position:relative}.dc{position:absolute;top:0;right:0;background:#ffd424;color:#ee4d2d;font-weight:700;font-size:12px;padding:2px 5px 8px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.tg i{font-style:normal;font-size:10px;color:#05a5a5;border:1px solid #05a5a5;padding:0 3px;margin-right:4px}
+.pc .pr{display:flex;justify-content:space-between;align-items:baseline}.pc .sd{float:none;margin:0}
+.pc .loc{color:var(--mut);font-size:11px;margin-top:4px}
+.more{display:block;margin:18px auto 0;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:11px 90px;border-radius:2px;text-transform:uppercase}
+.pill{display:inline-block;border:1px solid var(--bd);padding:4px 8px;border-radius:2px;font-size:11px;margin:0 6px 6px 0;color:var(--tx)}
+.fl{display:flex;justify-content:center;gap:0;flex-wrap:wrap;font-size:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd)}.fl span{padding:0 14px;border-left:1px solid var(--bd)}.fl span:first-child{border:0}
+.qr{display:flex;gap:10px;align-items:center}.qr svg{width:76px;height:76px;border:1px solid var(--bd);padding:4px;color:var(--tx)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#cfe4ee" stop-opacity=".85"/><stop offset=".2" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#e9f4f9" stop-opacity=".25"/><stop offset=".82" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#b9d3df" stop-opacity=".9"/></linearGradient>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1f"/><stop offset=".2" stop-color="#f3d77a"/><stop offset=".45" stop-color="#b8892b"/><stop offset=".7" stop-color="#f6e08f"/><stop offset="1" stop-color="#7a5a18"/></linearGradient>
+<linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-opacity=".3"/><stop offset=".25" stop-opacity="0"/><stop offset=".75" stop-opacity="0"/><stop offset="1" stop-opacity=".32"/></linearGradient>
+<radialGradient id="ms"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="bl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<symbol id="jar" viewBox="0 0 300 300">
+<ellipse cx="150" cy="268" rx="96" ry="11" fill="#000" opacity=".3" filter="url(#bl)"/>
+<rect x="98" y="76" width="104" height="26" fill="url(#gl)" stroke="#8fb5c6" stroke-width="1.5"/>
+<path d="M88 98Q68 104 67 128L65 238Q65 264 93 266H207Q235 264 235 238L233 128Q232 104 212 98Z" fill="#d6e8f0" fill-opacity=".4" stroke="#8fb5c6" stroke-width="2"/>
+<path d="M88 98Q68 104 67 128L65 238Q65 264 93 266H207Q235 264 235 238L233 128Q232 104 212 98Z" fill="url(#gl)"/>
+<ellipse cx="150" cy="244" rx="78" ry="18" fill="#fff" opacity=".4"/>
+<ellipse cx="125" cy="128" rx="42" ry="22" fill="url(#ms)" filter="url(#bl)" opacity=".85"/>
+<ellipse cx="180" cy="236" rx="44" ry="14" fill="url(#ms)" filter="url(#bl)" opacity=".7"/>
+<rect x="66" y="148" width="168" height="76" fill="#fffaf0"/>
+<rect x="66" y="148" width="168" height="18" style="fill:var(--lc,#ee4d2d)"/>
+<g font-family="Arial,sans-serif" text-anchor="middle"><text x="150" y="160" font-size="8" fill="#fff" font-weight="700">SHOPOBRE · AR ORIGINAL</text><text x="150" y="182" font-size="13" fill="#222" font-weight="800">AR ENGARRAFADO</text><text x="150" y="217" font-size="7" fill="#888">contém ~300 ml de ar usado</text></g>
+<rect x="66" y="148" width="168" height="76" fill="url(#cv)"/>
+<rect x="76" y="108" width="9" height="140" rx="4.5" fill="#fff" opacity=".55"/><rect x="90" y="112" width="3" height="120" rx="1.5" fill="#fff" opacity=".35"/><rect x="218" y="116" width="5" height="110" rx="2.5" fill="#fff" opacity=".3"/>
+<rect x="92" y="50" width="116" height="34" rx="6" fill="url(#gd)"/>
+<path d="M100 54v26M108 54v26M116 54v26M124 54v26M132 54v26M140 54v26M148 54v26M156 54v26M164 54v26M172 54v26M180 54v26M188 54v26M196 54v26" stroke="#5a3f0c" stroke-width="1.5" opacity=".25"/>
+<rect x="96" y="54" width="108" height="5" rx="2.5" fill="#fff" opacity=".4"/><rect x="92" y="80" width="116" height="5" fill="#000" opacity=".2"/>
+</symbol></defs></svg>
+<header>
+ <div class="w">
+  <div class="nav"><div><span>Central do Vendedor</span><span>Seja um Vendedor Shopobre</span><span>Baixe o app</span></div><div><span><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Notificações</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Ajuda</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Português ▾</span><span><b>Cadastre-se</b></span><span><b>Entre</b></span></div></div>
+  <div class="hd">
+   <div class="logo"><svg width="38" height="42" viewBox="0 0 38 42"><path d="M12 14v-3a7 7 0 0 1 14 0v3" fill="none" stroke="#fff" stroke-width="3"/><path d="M5 13h28l2 25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#fff"/><text x="19" y="35" text-anchor="middle" font-size="22" font-weight="800" font-family="Arial,sans-serif" fill="#ee4d2d">S</text></svg>Shopobre</div>
+   <div class="sbox">
+    <div class="search"><input placeholder="Shopobre: ar de famoso com frete grátis*" aria-label="Buscar"><button onclick="toast('Só temos ar mesmo 😅')" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
+    <div class="sug">Ar do Neymar · Suspiro de Dua Lipa · Pote Vazio · Silêncio em Lata · Vento Usado · Bafo de Anitta</div>
+   </div>
+   <button class="cartbtn" onclick="openCart()" aria-label="Carrinho"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg><span class="badge" id="badge">0</span></button>
+  </div>
+ </div>
+</header>
+<main class="w">
+ <div class="bc">Shopobre › Casa e Ar › Ar Engarrafado › <b>Ar Engarrafado que Famosos Já Respiraram</b></div>
+ <section class="card prod">
+  <div>
+   <div class="main"><svg viewBox="0 0 300 300" aria-label="Foto do pote de ar"><use href="#jar" id="jarUse"/><text id="jNm" x="150" y="202" text-anchor="middle" font-size="12" font-weight="800" font-family="Arial,sans-serif" fill="#ee4d2d"></text></svg></div>
+   <div class="mini" id="mini"></div>
+   <div class="share"><span>Compartilhar:</span><span class="soc"><i style="background:#0084ff">m</i><i style="background:#1877f2">f</i><i style="background:#e60023">p</i><i style="background:#111">X</i></span><span class="fav" style="margin:0;background:none;color:var(--or);font-weight:400;cursor:pointer" onclick="this.textContent='♥ Favoritado (8,7 mil)'">♡ Favoritar (8,7 mil)</span></div>
+  </div>
+  <div>
+   <h1><span class="fav">Favorito</span>Ar Engarrafado que Famosos Já Respiraram – Pote de Vidro Transparente (Você Não Vai Ver Nada)</h1>
+   <div class="meta"><div><u>4,9</u><span class="stars">★★★★★</span></div><div><u class="n">8,7mil</u><span style="color:var(--mut)">Avaliações</span></div><div><u class="n">99mil</u><span style="color:var(--mut)">Vendidos</span></div></div>
+   <div class="flash"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" style="vertical-align:-2px"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> OFERTA RELÂMPAGO</span><span class="tm">TERMINA EM <b id="h">00</b> : <b id="m">14</b> : <b id="s">59</b></span></div>
+   <div class="pb"><span class="old" id="old"></span><span class="price" id="price"></span><span class="off" id="off"></span></div>
+   <div class="row"><div class="lbl">Vouchers da Loja</div><div><span class="vc">5% OFF</span><span class="vc">R$ 10 OFF</span></div></div>
+   <div class="row"><div class="lbl">Frete</div><div>Frete <b style="color:var(--or)">ABSURDO</b> (R$ 187,43 + R$ 29,99 por pote)<br><span style="color:var(--mut);font-size:13px">Entrega estimada: 47 dias, por pombo-correio</span></div></div>
+   <div class="row"><div class="lbl">Variação</div><div class="opts" id="opts"></div></div>
+   <div class="row"><div class="lbl">Descrição</div><div style="flex:1;line-height:1.55" id="desc"></div></div>
+   <div class="row"><div class="lbl">Quantidade</div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="qty"><button onclick="chQ(-1)">−</button><span id="q1">1</span><button onclick="chQ(1)">+</button></div><span style="color:var(--mut)">999.999 disponíveis (é só ar)</span></div></div>
+   <div class="btns"><button class="btn o" onclick="addCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg>Adicionar ao carrinho</button><button class="btn p" onclick="addCart(true)">Comprar agora</button></div>
+   <div class="guar"><b style="color:var(--tx);font-weight:500">Garantia Shopobre</b> · Receba o ar de volta ou seu dinheiro em 7 dias (o ar não volta).</div>
+  </div>
+ </section>
+ <section class="card shop">
+  <div class="l"><div class="av"><svg viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2 2 0 1 1-2 2"/></svg><span class="fb">Favorito</span></div>
+  <div><div class="sn">Loja do Vento Oficial</div><div class="so">Online há 1 sopro atrás</div><button class="bt p" onclick="toast('Agora você segue um pote')">+ Seguir</button><button class="bt" onclick="toast('O vendedor só responde em fumaça')">Chat</button></div></div>
+  <div class="st"><div>Avaliações <b>128,4mil</b></div><div>Produtos <b>4</b></div><div>Seguidores <b>9,9mi</b></div><div>Responde em <b>horas</b></div><div>Taxa de resposta <b>100%</b></div><div>Entrou há <b>3 meses</b></div></div>
+ </section>
+ <section class="card"><h2>Especificações do Produto</h2>
+  <dl class="sp"><dt>Categoria</dt><dd><a>Shopobre</a> &gt; <a>Casa e Ar</a> &gt; <a>Ar Engarrafado</a></dd><dt>Marca</dt><dd>Shopobre Original</dd><dt>Material</dt><dd>Vidro (o ar é por conta de quem respirou)</dd><dt>Conteúdo</dt><dd>Aprox. 300 ml de ar usado e inspirador</dd><dt>Validade</dt><dd>Até evaporar</dd><dt>Estoque</dt><dd>999.999</dd><dt>Enviado de</dt><dd>Lugar nenhum</dd></dl>
+ </section>
+ <section class="card"><h2>Descrição do Produto</h2>
+  <div class="dsc">
+   <p><b>AR ENGARRAFADO QUE FAMOSOS JÁ RESPIRARAM</b><br>Leve para casa o ar exato que passou pelos pulmões das maiores celebridades do planeta. Cada pote é coletado em momentos icônicos e lacrado com tampa dourada.</p>
+   <h4>Características</h4>
+   <ul><li>Pote de vidro transparente (você não vai ver nada)</li><li>Ar 100% autêntico, 0% reembolsável</li><li>Acompanha certificado de autenticidade assinado por um pombo</li><li>Tampa dourada com vedação quase hermética</li></ul>
+   <h4>Variações disponíveis</h4>
+   <ul><li>Ar do Neymar (Edição Cai-Cai)</li><li>Ar da Taylor Swift (Turnê Mundial)</li><li>Ar do Elon Musk (Com cheiro de foguete)</li><li>Ar do Cristiano Ronaldo (SIIIUUU)</li></ul>
+   <h4>Como usar</h4>
+   <p>Abra o pote, inspire profundamente e sinta-se famoso por 3 segundos.</p>
+   <h4>Atenção</h4>
+   <p>Não nos responsabilizamos por súbita vontade de cair no gramado, cantar por 3 horas, lançar foguetes ou comemorar gols. Não aceitamos devoluções: o ar já foi respirado.</p>
+  </div>
+ </section>
+ <section class="card"><h2>Avaliações do Produto</h2>
+  <div class="rs"><div class="big"><b>4,9</b> <span>de 5</span><div class="stars" style="font-size:20px">★★★★★</div></div><div class="ch" id="ch"></div></div>
+  <div id="revs"></div>
+  <div class="pg"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>›</button></div>
+ </section>
+ <div class="sh"><b>Você também pode gostar</b><a onclick="toast('Só tem ar mesmo')">Ver tudo ›</a></div>
+ <div class="sim" id="sim"></div>
+ <button class="more" onclick="toast('Fim do ar')">Ver mais</button>
+</main>
+<footer><div class="w">
+ <div class="fg">
+  <div><h4>Atendimento ao Cliente</h4><div>Central de Ajuda</div><div>Shopobre Blog</div><div>Como Comprar Ar</div><div>Como Vender Ar</div><div>Pagamento por Boleto Imaginário</div><div>Devolução (impossível)</div></div>
+  <div><h4>Sobre a Shopobre</h4><div>Sobre Nós</div><div>Trabalhe Conosco</div><div>Política de Respiração</div><div>Shopobre Mall</div><div>Programa de Afiliados</div></div>
+  <div><h4>Pagamento</h4><span class="pill">Visa</span><span class="pill">Mastercard</span><span class="pill">Boleto Imaginário</span><span class="pill">Pix do Vento</span><h4 style="margin-top:14px">Logística</h4><span class="pill">Pombo Express</span><span class="pill">Correios do Vento</span></div>
+  <div><h4>Siga-nos</h4><div>Instagram</div><div>Facebook</div><div>TikTok</div><div>YouTube</div></div>
+  <div><h4>Baixe o App</h4><div class="qr"><svg viewBox="0 0 7 7"><path fill="currentColor" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM5 4h1v1H5zM4 6h1v1H4zM6 5h1v2H6z"/></svg><div><div class="pill">App Store</div><div class="pill">Google Play</div></div></div></div>
+ </div>
+ <div class="fl"><span>POLÍTICA DE PRIVACIDADE</span><span>REGULAMENTO</span><span>POLÍTICA DE ENVIO</span><span>POLÍTICA DE DEVOLUÇÃO</span></div>
+ <div class="fc">© 2026 Shopobre. Todos os direitos respirados.<br>País e Região: Brasil | Argentina | Lua | Marte<div class="tiny">Paródia fictícia, feita apenas para trabalho escolar. Nenhum ar foi realmente vendido.</div></div>
+</div></footer>
+<div class="ov dw" id="cartOv" onclick="if(event.target===this)closeCart()"><div class="dr"><h3>Meu Carrinho <button class="x" onclick="closeCart()" aria-label="Fechar">×</button></h3><div class="items" id="items"></div><div class="sum" id="sum"></div></div></div>
+<div class="ov" id="coOv" onclick="if(event.target===this)closeCo()"><div class="modal" id="coBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const VARS=[
+{id:'ney',nome:'Ar do Neymar (Edição Cai-Cai)',emoji:'🤸',preco:89.90,antigo:299.90,desc:'Coletado logo após uma queda dramática de 7 voltas no gramado. Notas de grama, gritos de "foi falta!" e leve aroma de gel de cabelo. Pode causar vontade de rolar no chão.'},
+{id:'tay',nome:'Ar da Taylor Swift (Turnê Mundial)',emoji:'🎤',preco:149.90,antigo:499.90,desc:'Engarrafado entre a música 12 e a 13 do setlist de 3 horas. Fragrância de glitter, pulseirinha da amizade e 10 corações partidos. Ex-namorados não inclusos (mas citados).'},
+{id:'elon',nome:'Ar do Elon Musk (Com cheiro de foguete)',emoji:'🚀',preco:420.69,antigo:1999.00,desc:'Capturado perto de uma plataforma de lançamento. Cheiro de combustível, ansiedade de bilionário e toque de tweet às 3 da manhã. Pode explodir (o pote, não o ar).'},
+{id:'cr7',nome:'Ar do Cristiano Ronaldo (SIIIUUU)',emoji:'💪',preco:107.07,antigo:397.77,desc:'Respirado imediatamente antes da comemoração icônica. Alto teor de abdominais, hidratante e confiança. Ao abrir o pote, escuta-se um "SIIIUUU" de fábrica.'}];
+const REVS=[
+['Marilda S.',5,'ney','Comprei achando que era brincadeira, abri o pote e caí no chão sozinha. Funciona demais!',312],
+['jorginho_gamer',5,'elon','Meu pote explodiu na sala. 10/10, voltei pra comprar outro. Meu cachorro agora fala com sotaque sul-africano.',287],
+['tia_cleide',3,'tay','Chegou vazio. Fui reclamar e me disseram "é o ar, dona Cleide". Fiquei calada. Cheirava a glitter mesmo.',154],
+['anonimo123',5,'cr7','Abri o pote e ouvi SIIIUUU. Minha vizinha ligou pra síndica. Valeu cada centavo.',401],
+['rodrigo_p',1,'elon','Cheiro de foguete, mas esperava Marte. Entrega demorou 47 dias e veio por um pombo-correio.',98],
+['dona_zeni',4,'tay','Meu marido respirou e começou a cantar "Shake It Off" no mercado. Tirei uma estrela porque ele não parou.',233],
+['pedrohenrique07',5,'ney','Mandei pro meu ex. Ele não entendeu, mas eu me senti bem. Recomendo o pote vazio de qualidade.',176],
+['luciana_f',5,'cr7','Veio com bilhete "respire com carinho". Estou chorando até agora, mas é de rir.',129]];
+const SIM=[['🌫','Silêncio em Lata (Edição Biblioteca)',19.9,'2,1mil'],['💨','Vento Usado de Ventilador de Teto',12.5,'5mil'],['🫧','Suspiro da Anitta em Frasco',89,'980'],['🕳','Pote Vazio Premium (Sem Ar)',9.99,'12mil'],['☁','Nuvem em Caixinha (Pouco Usada)',34.9,'3,4mil'],['🎈','Bafo de Balão de Festa',7.9,'8mil']];
+const FB=187.43,FI=29.99;
+const COR={ney:'#1fa34a',tay:'#a855f7',elon:'#2563eb',cr7:'#dc2626'},SH={ney:'NEYMAR',tay:'TAYLOR SWIFT',elon:'ELON MUSK',cr7:'CRISTIANO R.'};
+const jar=c=>\`<svg viewBox="0 0 300 300" style="--lc:\${c}"><use href="#jar"/></svg>\`;
+let sel=VARS[0],qty=1,cart=[],flt=0;
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pick(v){sel=v;renderProd()}
+function renderProd(){
+ price.textContent=brl(sel.preco);old.textContent=brl(sel.antigo);off.textContent=Math.round((1-sel.preco/sel.antigo)*100)+'% off';desc.textContent=sel.desc;jNm.textContent=SH[sel.id];jNm.style.fill=COR[sel.id];jarUse.style.setProperty('--lc',COR[sel.id]);
+ opts.innerHTML=VARS.map(v=>\`<button class="opt\${v.id===sel.id?' sel':''}" onclick="pick(VARS[\${VARS.indexOf(v)}])">\${v.nome}</button>\`).join('');
+ mini.innerHTML=VARS.map((v,i)=>\`<button class="\${v.id===sel.id?'on':''}" onclick="pick(VARS[\${i}])" aria-label="\${v.nome}">\${jar(COR[v.id])}</button>\`).join('');
+}
+function chQ(d){qty=Math.max(1,Math.min(99,qty+d));q1.textContent=qty}
+function addCart(buy){const e=cart.find(i=>i.id===sel.id);e?e.q+=qty:cart.push({id:sel.id,q:qty});upd();buy?openCart():toast('✔ Item adicionado ao carrinho')}
+function totals(){const itens=cart.reduce((s,i)=>s+VARS.find(v=>v.id===i.id).preco*i.q,0),n=cart.reduce((s,i)=>s+i.q,0),frete=n?FB+FI*n:0;return{itens,n,frete,total:itens+frete}}
+function upd(){
+ const t=totals();badge.textContent=t.n;
+ items.innerHTML=cart.length?cart.map(i=>{const v=VARS.find(x=>x.id===i.id);return \`<div class="it"><div class="th">\${jar(COR[v.id])}</div><div class="in"><div>\${v.nome}</div><div style="color:var(--or);margin:4px 0">\${brl(v.preco)}</div><div class="qty"><button onclick="cq('\${i.id}',-1)">−</button><span>\${i.q}</span><button onclick="cq('\${i.id}',1)">+</button></div><button class="rm" onclick="cq('\${i.id}',-99)">Excluir</button></div></div>\`}).join(''):'<div class="empty">Seu carrinho está vazio.<br>Assim como o pote. 🫙</div>';
+ sum.innerHTML=\`<div><span>Subtotal (\${t.n} \${t.n==1?'item':'itens'})</span><span>\${brl(t.itens)}</span></div><div><span>Frete absurdo</span><span>\${brl(t.frete)}</span></div><div class="t"><span>Total</span><span>\${brl(t.total)}</span></div><button class="btn p" style="\${cart.length?'':'opacity:.5'}" \${cart.length?'':'disabled'} onclick="openCo()">Finalizar compra</button>\`;
+}
+function cq(id,d){const i=cart.find(x=>x.id===id);i.q+=d;if(i.q<1)cart=cart.filter(x=>x.id!==id);upd()}
+function openCart(){cartOv.classList.add('on')}function closeCart(){cartOv.classList.remove('on')}
+function openCo(){if(!cart.length)return;closeCart();coBox.innerHTML=\`<h3>Checkout <button class="x" onclick="closeCo()" aria-label="Fechar">×</button></h3><form class="f" onsubmit="return false"><input id="nm" placeholder="Nome completo" autocomplete="name"><input placeholder="E-mail (ou pombo-correio)"><input placeholder="Endereço (pode ser aproximado)"><div>Pagamento: <b>Boleto Imaginário</b> 🧾</div><div>Total: <b style="color:var(--or)">\${brl(totals().total)}</b></div><button class="btn p" type="button" onclick="gerar()">Fazer pedido</button></form>\`;coOv.classList.add('on')}
+function closeCo(){coOv.classList.remove('on')}
+function gerar(){
+ const nm=document.getElementById('nm').value.trim()||'Comprador de Ar Anônimo',t=totals(),g=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+ const code=\`\${g(5)}.\${g(5)} \${g(5)}.\${g(6)} \${g(5)}.\${g(6)} \${g(1)} \${g(14)}\`;
+ const V=['31 de Fevereiro de 2087','45 de Junho do ano 3000','Dia 8 do Mês 13','Quando o Corinthians ganhar o Mundial 2.0'],v=V[Math.floor(Math.random()*V.length)];
+ let x=0,b='';while(x<380){const w=1+Math.floor(Math.random()*4);if(Math.random()>.45)b+=\`<rect x="\${x}" y="0" width="\${w}" height="56" fill="#000"/>\`;x+=w+1}
+ coBox.innerHTML=\`<h3>Boleto Imaginário <button class="x" onclick="closeCo()" aria-label="Fechar">×</button></h3><p style="margin-top:0">Pedido realizado, \${esc(nm)}! 🎉 Seu ar já está sendo soprado para dentro do pote.</p><div class="bol"><div class="hb"><span>🛍 SHOPOBRE</span><span>000-0 | BANCO DO NADA</span></div><dl><dt>Beneficiário</dt><dd>Shopobre Ar Ltda</dd><dt>Pagador</dt><dd>\${esc(nm)}</dd><dt>Vencimento</dt><dd>\${v}</dd><dt>Valor</dt><dd>\${brl(t.total)}</dd><dt>Multa por atraso</dt><dd>Um abraço (obrigatório)</dd></dl><div class="bars"><svg viewBox="0 0 380 56" preserveAspectRatio="none" aria-label="Código de barras fictício">\${b}</svg></div><div class="code" id="cd">\${code}</div></div><div class="btns" style="margin-top:14px"><button class="btn o" style="min-width:0" onclick="copiar()">📋 Copiar código</button><button class="btn p" style="min-width:0" onclick="fim()">Concluir</button></div><p style="font-size:12px;color:var(--mut)">Pague na lotérica imaginária mais próxima. Válido apenas em universos paralelos.</p>\`;
+}
+function copiar(){const tx=cd.textContent,ok=()=>toast('Código copiado!');const fb=()=>{const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(ok,fb):fb()}
+function fim(){cart=[];upd();closeCo();toast('Obrigado por respirar com a gente! 🌬')}
+const DESP=['Incrível','Excelente','Razoável','Duvidoso','Inexistente'],COND=['Ar puro','Ar fresco','Ar morno','Ar usado','Pote vazio'];
+function setF(v){flt=isNaN(v)?v:+v;renderRevs()}
+function renderRevs(){
+ const cnt=s=>s==='m'?REVS.filter((r,i)=>i%2).length:(s===0||s==='c')?REVS.length:REVS.filter(r=>r[1]==s).length;
+ const T=[[0,'Todas'],[5,'5 Estrelas'],[4,'4 Estrelas'],[3,'3 Estrelas'],[2,'2 Estrelas'],[1,'1 Estrela'],['c','Com Comentários'],['m','Com Mídia']];
+ ch.innerHTML=T.map(t=>\`<button class="chip\${String(flt)===String(t[0])?' on':''}" data-f="\${t[0]}" onclick="setF(this.dataset.f)">\${t[1]} (\${cnt(t[0])})</button>\`).join('');
+ const L=REVS.map((r,i)=>[r,i]).filter(([r,i])=>flt==='m'?i%2:(flt==='c'||!flt||r[1]==flt));
+ revs.innerHTML=L.map(([r,i])=>{const u=r[0],k=5-r[1],d=\`2026-11-\${String(28-i).padStart(2,'0')} \${String(8+i*2).padStart(2,'0')}:\${String(10+i*5).padStart(2,'0')}\`;
+  return \`<div class="rev"><div class="a" style="background:hsl(\${i*53+10},55%,50%);color:#fff;font-weight:600">\${u[0].toUpperCase()}</div><div style="flex:1;min-width:0"><div>\${u[0]}*****\${u.slice(-1)}</div><div class="stars">\${'★'.repeat(r[1])}<span style="color:var(--bd)">\${'★'.repeat(5-r[1])}</span></div><div class="vr">\${d} | Variação: \${VARS.find(v=>v.id===r[2]).nome}</div><div class="dp"><span>Desempenho:</span> \${DESP[k]}</div><div class="dp"><span>Como é o ar:</span> \${COND[k]}</div><p style="margin-top:8px">\${r[3]}</p>\${i%2?\`<div class="md">\${jar(COR[r[2]])}</div><div class="md">\${jar(COR[r[2]])}</div>\`:''}\${i%3==0?'<div class="rp"><b>Resposta da Loja:</b> Obrigado por respirar com a gente! Volte sempre.</div>':''}<button class="lk" onclick="this.classList.toggle('on')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6a2 2 0 0 1 2 2l-1.5 6a2 2 0 0 1-2 1.5H7"/></svg>\${r[4]}</button></div></div>\`}).join('')||'<div class="empty">Nenhuma avaliação com esse filtro.</div>';
+}
+sim.innerHTML=SIM.map((p,i)=>\`<div class="pc" onclick="toast('Esse produto está esgotado (era só ar)')"><div class="im">\${jar(['#1fa34a','#a855f7','#2563eb','#dc2626','#f59e0b','#0ea5e9'][i])}<span class="dc">-\${[62,35,48,15,27,52][i]}%</span></div><div class="bd"><div class="nm">\${p[1]}</div><div class="tg"><i>Frete Grátis</i><i>Favorito</i></div><div class="pr"><span style="color:var(--or);font-size:16px">\${brl(p[2])}</span><span class="sd">\${p[3]} vendidos</span></div><div class="loc">\${['São Paulo','Rio de Janeiro','Cascavel','Curitiba','Lua','Belo Horizonte'][i]}</div></div></div>\`).join('');
+let toastT;function toast(m){toastEl=document.getElementById('toast');toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+let secs=14*60+59;setInterval(()=>{secs=secs<=0?899:secs-1;h.textContent='00';m.textContent=String(Math.floor(secs/60)).padStart(2,'0');s.textContent=String(secs%60).padStart(2,'0')},1000);
+renderProd();renderRevs();upd();
+</script>
+</body>
+</html>
